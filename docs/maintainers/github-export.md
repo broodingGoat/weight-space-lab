@@ -1,8 +1,9 @@
 # GitHub source snapshot
 
 Prepared December 10, 2026 and made public at the owner's explicit request under
-`broodingGoat/weight-space-lab`. The owner authorized upload and public visibility. No code license has been selected, so this is not
-an open-source release or a grant of redistribution rights.
+`broodingGoat/weight-space-lab`. The owner authorized upload, public visibility and the MIT License for the tool
+and accompanying documentation. See [LICENSE](../../LICENSE); external model,
+adapter, dataset and third-party rights remain separate.
 
 ## Boundary
 
@@ -40,9 +41,9 @@ The `.gitignore` excludes provider settings, credentials, model files and resear
 - Fresh-wheel installation and the saved-response synthetic workflow are smoke-tested.
 - No subject-model inference, cloud GPU run, external model API call or holdout access is part of this export.
 
-## Before making public
+## Ongoing release work
 
-Select a code license; review the case-study draft and separately governed model/data
-licenses; configure project contacts and CI; and repeat secret/content checks on
+Review changes to the case-study draft and separately governed model/data licenses;
+configure project contacts and CI; and repeat secret/content checks on
 any additional material. No Hugging Face weights or full research archive are
 implicitly included in this repository.

@@ -13,6 +13,9 @@ This guide describes the implementation as of **December 8, 2026**. It concerns
 the workbench in this directory; the parent repository's cloud-training pipeline
 is a separate project and is not part of this workflow.
 
+The tool is [MIT-licensed](../LICENSE). See the [generalization note](generalization.md)
+for the difference between reusable experiment setup and validated model/domain support.
+
 ## Choose your starting point
 
 | Your goal | Start here | Model or GPU needed? |

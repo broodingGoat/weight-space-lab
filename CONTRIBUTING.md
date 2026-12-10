@@ -1,8 +1,8 @@
 # Contributing
 
-Weight Space Lab is being prepared for a public release. License selection and
-history review are pending; this document describes the development workflow,
-not a grant to redistribute the current checkout.
+Weight Space Lab is experimental software published under the [MIT License](LICENSE).
+Keep contributions compatible with that license and preserve third-party notices.
+Model and dataset licensing remain separate from the tool's code license.
 
 ## Code boundaries
 

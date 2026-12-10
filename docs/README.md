@@ -14,6 +14,7 @@
 ## Developers
 
 - [Architecture and layout](architecture.md).
+- [Generalization boundaries: Qwen repair and W3C standards](generalization.md).
 - [Contribution workflow](../CONTRIBUTING.md).
 - [Security boundaries](../SECURITY.md).
 - [Import integrity](refactor/import-evidence.md).

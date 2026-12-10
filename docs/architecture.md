@@ -57,8 +57,8 @@ workspace, not inside package code.
 The installed runtime packages are `weight_space_lab` and the transitional `tool`
 package. Packaging excludes local environments, model files, raw execution stores,
 private configuration and restricted evaluation data. Source-distribution rules
-are in `MANIFEST.in`; the release audit checks pending license and Git-history
-work separately. A clean package is not proof that existing Git history is safe
+are in `MANIFEST.in`; the release audit checks license, source tracking and Git-history
+boundaries separately. A clean package is not proof that existing Git history is safe
 to publish.
 
 ## Paired execution bridge
@@ -86,3 +86,10 @@ API sessions. Reservation precedes network access; unknown outcomes stay charged
 Pinned prices are configured estimates. The trusted exporter defaults to B-only;
 A+B requires an explicit scope argument. These controls do not invoke Astra or
 choose a research target. See [the bridge guide](../examples/paired-execution/README.md).
+
+## Generalization boundary
+
+See [Generalization: Qwen repair versus standards-directed editing](generalization.md)
+for what is content-configurable, what remains tied to the execution/evaluation
+backend, and why new model/domain support needs measured compatibility rather than
+only a new experiment TOML file.

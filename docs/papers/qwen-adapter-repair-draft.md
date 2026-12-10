@@ -206,7 +206,7 @@ We plan to share the inherited regression baseline, the partial functional-recov
 
 PEFT adapters are distributed with adapter weights and configuration, with a model card documenting their use; the base model remains a separate dependency. [PEFT checkpoint format](https://huggingface.co/docs/peft/developer_guides/checkpoint)
 
-Hugging Face URLs, release-license choices and independent download/reproduction results are pending. A local research folder and a paper draft are not a completed public release.
+The workbench source and accompanying documentation are published under the MIT License. Hugging Face adapter URLs, adapter release-license choices and independent download/reproduction results are pending. Publishing the workbench and this draft does not constitute a release or independent validation of the model artifacts.
 
 ## 14. Conclusion
 

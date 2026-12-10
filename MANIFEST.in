@@ -1,8 +1,8 @@
-include README.md CONTRIBUTING.md SECURITY.md pyproject.toml config.example.toml
+include LICENSE README.md CONTRIBUTING.md SECURITY.md pyproject.toml config.example.toml
 recursive-include src/weight_space_lab *.py *.html *.css *.mjs
 recursive-include tool *.py *.html *.css *.js
 recursive-include tests *.py *.mjs *.cjs
-include docs/README.md docs/architecture.md docs/user-guide.md
+include docs/README.md docs/architecture.md docs/user-guide.md docs/generalization.md
 include docs/activation-integration.md docs/evaluation.md docs/runner-validation.md
 include docs/grouped-interventions.md docs/format-localization.md docs/programmer-loop.md
 recursive-include docs/maintainers *.md

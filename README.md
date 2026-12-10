@@ -6,8 +6,8 @@ saved activation evidence in one place.
 
 **Experimental research software.** The Qwen execution stack and saved-response
 workflow are implemented. General execution/editing across model families remains
-in progress. This repository is public, but the owner has not selected a license;
-no open-source license is granted yet.
+in progress. The tool and accompanying documentation are available under the
+[MIT License](LICENSE).
 
 ## Quick start
 
@@ -57,6 +57,22 @@ results summary. Private raw runs, task/evaluation stores, model weights, local
 configuration, credentials and old Git history are excluded. Import descriptors
 for the original investigation require separately supplied local artifacts.
 
+## How general is the workbench?
+
+Experiment definitions, pinned task packs, acceptance rules, candidate lineage and
+saved-response reports are reusable. The executed repair case is Qwen-specific;
+recognizing another model's metadata does not certify that its adapters can be edited.
+
+Moving from Qwen coding repair to a model that follows a particular W3C standard
+also changes what success means. Python tests and fence checks cannot establish
+standards conformance. That needs a pinned specification, requirement-linked cases,
+a suitable evaluator and guards for behavior the edit must preserve. The layer range
+that helped Qwen is evidence for that case, not a universal editing recipe.
+
+[Current generalization boundaries and the W3C comparison](docs/generalization.md)
+distinguish existing capabilities from work still needed. No W3C repair experiment
+or browser-conformance evaluator is claimed here.
+
 ## Dependencies and limits
 
 - Evidence viewing, bookkeeping and the synthetic example use the Python standard library.
@@ -80,4 +96,5 @@ tools/                 adapter inspection utility
 
 See [architecture](docs/architecture.md), [contributing](CONTRIBUTING.md),
 [security](SECURITY.md) and the [export audit](docs/maintainers/github-export.md).
-Model, adapter and dataset licenses are separate from the still-pending code license.
+The [MIT License](LICENSE) covers this project's code and accompanying documentation.
+Third-party code, model weights, adapters and datasets retain their applicable terms.

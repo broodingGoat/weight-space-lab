@@ -1,45 +1,34 @@
-# Preparing a public release
+# Preparing releases
 
-The repository is organized for eventual public release, but no license has been
-selected and no public release is claimed. Do not push the current history or
-publish a package merely because local runtime paths are ignored.
+The public source snapshot is MIT-licensed. Preserve [LICENSE](../../LICENSE) and
+its package metadata. Model, adapter, dataset and third-party licenses remain
+separate. A GitHub source publication does not certify every model/runtime or
+constitute a PyPI or model-weight release.
 
-## Public-source boundary
+## Source boundary
 
-Public candidates include reviewed runtime source, portable synthetic examples,
-tests, current user/developer documentation and explicit dependency metadata.
+Reviewed runtime source, portable examples, tests and documentation belong in
+this repository. The initial export uses a fresh Git history; the original
+research history remains local. See [the export record](github-export.md).
 
-Local-only material includes model weights, raw runs, workspace state, private
-configuration, model inventories, provider transcripts, conversation exports,
-restricted evaluation data, review bundles and unapproved publication drafts.
-Curated case-study evidence requires a separate content/provenance review; it is
-not automatically approved because it is called a measurement.
+Keep model weights, raw runs, private configuration, credentials, provider
+transcripts, conversation exports, restricted evaluation data and local research
+workspaces outside the source release. Curated case-study evidence needs its own
+content/provenance review. An ignored filename can still exist in Git history.
 
-`MANIFEST.in` excludes these areas from source distributions. Wheels use the
-explicit package discovery and asset rules in `pyproject.toml`. Build outputs go
-to ignored `dist/` or a temporary directory. Neither mechanism removes previously
-committed files from Git history.
+## Release checks
 
-## Required decisions before publication
-
-1. Select a code license and record it consistently in a real LICENSE file and
-   package metadata. Model/data licenses are separate. No license was chosen on
-   the owner's behalf during organization.
-2. Review the existing Git history. It already tracks local evidence and restricted
-   evaluation paths. Choose an explicitly reviewed history migration or a fresh
-   public-source repository. Preserve the complete local research repository.
-3. Review and explicitly stage/commit the intended source tree. Significant new
-   work is currently untracked; HEAD alone is incomplete. Never bulk-add this
-   development directory or assume an ignored file was never committed.
-4. Review exported documentation and optional case-study content. The comprehensive
-   local guide links historical context that is intentionally absent from a
-   default public source distribution. Finish the public-documentation pass before
-   publishing, including removal/replacement of local-only links and machine paths.
-5. Verify built source/wheel contents and install from those artifacts in a clean
-   environment. Run the synthetic create/score/report flow and relevant unit/DOM
-   checks. Document separately authorized sandbox/model integration checks.
-6. Configure project hosting, issue/reporting contacts and CI deliberately. No
-   hosting URL, public security contact or CI success is invented here.
+1. Verify the MIT license file and metadata, and preserve third-party notices.
+2. Review the exact staged files and history; never bulk-import the research checkout.
+3. Check documentation against current capabilities, separately reviewed evidence,
+   and actual test results. Remove private paths and stale machine instructions.
+4. Scan source and history for credentials without logging credential values.
+5. Build and inspect source/wheel packages, including their license files. Install
+   into a clean environment and run the synthetic create/score/report workflow.
+6. Run the documented offline and DOM checks. Report optional skips. Model, sandbox
+   and GPU integrations require their own explicit execution and evidence.
+7. Configure release hosting, contacts and CI deliberately. Do not invent a successful
+   workflow, runtime certification or independently validated research result.
 
 ## Read-only audit
 
@@ -48,10 +37,7 @@ python scripts/check_release.py
 python scripts/check_release.py --json
 ```
 
-The audit checks filenames and metadata, not secret values or task content. It
-does not rewrite history, untrack files, stage changes, build a package, upload
-anything or grant a license. A nonzero result currently means release decisions
-remain pending; it is not a failure of the research workbench.
-
-`review-bundles/` are private review artifacts. Their older builder is not a
-public-release exporter and must not be used as one.
+This conservative audit checks filenames and metadata rather than credential or
+private task contents. It does not publish, rewrite history or certify release
+safety. Its nonzero exit means review is still required, even for an already public
+repository. Private review-bundle builders are not public release exporters.
