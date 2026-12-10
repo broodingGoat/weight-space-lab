@@ -1,0 +1,13 @@
+schema_version = 1
+[pack]
+id = "toy-format-pack"
+[splits.tuning]
+role = "selection"
+initial_status = "public_fixture"
+manifest = "tuning.json"
+sha256 = "0da4722e083e15d73b9a34c0ab7067c804e379c6dbfdf016628ed9420e65fda7"
+[splits.check]
+role = "check"
+initial_status = "public_fixture"
+manifest = "check.json"
+sha256 = "13f1e56d35e68f412286a8db1333372dd02b024ba25f13a520c4d1a83057a3d4"

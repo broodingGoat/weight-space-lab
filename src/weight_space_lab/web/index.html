@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lab-token" content="__LAB_TOKEN__">
+  <meta name="lab-base" content="__LAB_BASE__">
+  <title>Weight Space Lab · Projects</title>
+  <link rel="stylesheet" href="__LAB_BASE__/style.css">
+  <script type="module" src="__LAB_BASE__/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header"><button id="home" class="brand">W·S LAB</button><a href="__LAB_BASE__/desk" class="badge">Open investigation desk</a><span class="badge">EVIDENCE + EXPLICIT RUNS</span></header>
+  <main>
+    <p id="notice" role="status" hidden></p>
+    <section id="project-home">
+      <p class="eyebrow">LOCAL ADAPTER WORKBENCH</p>
+      <h1>Projects</h1>
+      <p class="intro">Explore saved experiments, their candidate adapters and the evidence behind each result.</p>
+      <div id="project-list" class="project-list"></div>
+      <h2>Saved-response experiments</h2>
+      <div id="experiment-list" class="project-list"></div>
+      <h2>Paired-context executions</h2>
+      <p class="hint">Pinned packs, one answer with two scores. Preview before starting a GPU job.</p>
+      <div id="execution-list" class="project-list"></div>
+      <h2>Teacher-forced probe jobs</h2>
+      <div id="probe-job-list" class="project-list"></div>
+      <p class="hint">Import an existing evidence project with <code>lab import PROJECT.toml --workspace workspaces</code>. No model loading or GPU is needed to read an import.</p>
+    </section>
+    <section id="project-view" hidden>
+      <p id="view-kind" class="eyebrow">IMPORTED PROJECT · READ ONLY</p>
+      <h1 id="project-title"></h1><p id="project-goal" class="intro"></p>
+      <p id="read-only-note" class="read-only">This is frozen evidence. Editing, execution and resume are disabled. Reviewing it does not load a model or rerun tests.</p>
+      <nav id="tabs" aria-label="Experiment views"></nav>
+      <div id="tab-content"></div>
+    </section>
+    <footer>Recorded results retain their original identities. Imported evidence is preserved separately from live experiments.</footer>
+  </main>
+</body>
+</html>

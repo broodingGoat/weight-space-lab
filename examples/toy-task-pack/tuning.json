@@ -1,0 +1,12 @@
+[
+  {
+    "id": "format-a",
+    "path": "tasks/format-a.json",
+    "sha256": "206fcfdbe022d2d03c141f63532acb2aab6058d4e71e77c8b34e303a1672251d"
+  },
+  {
+    "id": "format-b",
+    "path": "tasks/format-b.json",
+    "sha256": "b581ba01f450043926e0239a28986df2bbe213d9c8877e44ef80688a6fb4967f"
+  }
+]

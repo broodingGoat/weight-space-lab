@@ -1,0 +1,51 @@
+# Schema example only. Paths, targets and budgets must be supplied by the owner.
+# Preparing this file never authorizes inference or an API call.
+schema_version = 1
+task_pack = "YOUR_PACK/pack.toml"
+runtime_config = "YOUR_LOCAL_RUNTIME.toml"
+adapter_path = "/absolute/path/to/v1-adapter"
+expected_cases = 24 # Logical coding tasks, each with two oracle task IDs.
+# Omit conditions for the four-condition baseline. For later candidate adapters:
+# conditions = ["v1-without_reminder", "v1-with_reminder"]
+# v1 names the adapter_path slot; point it at the candidate adapter for that job.
+
+[experiment]
+id = "new-paired-experiment"
+title = "Paired reminder baseline"
+
+[accounting]
+# Reuse an up-to-date report covering the existing evidence root.
+# Store refreshed reports outside frozen historical directories.
+source_runs = "/absolute/path/to/existing/evidence/root"
+source_report = "/absolute/path/to/current/offline-evaluation.json"
+source_manifest = "/absolute/path/to/the/report/oracle-manifest.json"
+
+[budget]
+max_generation_attempts = 96 # Retries also consume this cap.
+max_gpu_minutes = "SET_EXPLICIT_GPU_MINUTES" # Replace with a positive number.
+
+# Optional edit policy: task IDs below are placeholders in the owner's pack.
+# This selects the privacy-labelled functional oracle; no new scorer is added.
+[selection]
+metric = "functional_pass"
+kind = "pass_count"
+split = "tuning"
+task_ids = ["sample--privacy"] # Replace with the complete intended subset.
+direction = "maximize"
+minimum_improvement = 1
+
+[[constraints]]
+metric = "functional_pass"
+kind = "pass_count"
+split = "tuning"
+task_ids = ["sample--functional"]
+operator = "gte_incumbent"
+
+# Optional, explicit selector schedule. These are schema illustrations, NOT
+# recommended targets. The workbench does not infer layer 18-23 for a new pack.
+[schedule]
+layers = [1]
+projections = ["q_proj", "down_proj"]
+multipliers = [0.5]
+grouping = "projection" # all | layer | projection | attention_mlp
+max_candidates = 2

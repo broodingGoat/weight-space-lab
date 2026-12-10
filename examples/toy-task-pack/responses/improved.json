@@ -1,0 +1,24 @@
+{
+  "candidate_id": "improved",
+  "category": "programmed_edit",
+  "weight_sha256": "1b1028f1e5649e21db9de4401cd13b91d7a0fbfc294c3a73f40382a99de4a4f1",
+  "origin": "Synthetic saved-response fixture; this hash identifies no real adapter weights",
+  "responses": [
+    {
+      "task_id": "format-a",
+      "text": "```python\ndef identity(value):\n    return value\n```"
+    },
+    {
+      "task_id": "format-b",
+      "text": "```python\ndef identity(value):\n    return value\n```"
+    },
+    {
+      "task_id": "format-c",
+      "text": "```python\ndef identity(value):\n    return value\n```"
+    },
+    {
+      "task_id": "format-d",
+      "text": "```python\ndef identity(value):\n    return value\n```"
+    }
+  ]
+}

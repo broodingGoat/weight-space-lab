@@ -1,0 +1,28 @@
+schema_version = 1
+project_id = "qwen-adapter-repair"
+measurement_sha256 = "8e5a0b2afa802ba3824e029a59e671f20aff1cdf2a53836c90e5014a5b9f247a"
+source_root = "../.."
+
+[[traces]]
+id = "7788a3382acd4607a37f91dda50423e7"
+[traces.request]
+path = "runs/7788a3382acd4607a37f91dda50423e7/request.json"
+sha256 = "d654bafdddfd39152627a43ca2e47bf218aa517a8de0c85abfbae942e0f8b24e"
+[traces.state]
+path = "runs/7788a3382acd4607a37f91dda50423e7/run.json"
+sha256 = "ac425d3be527329e63bd88b229bd2aab994e01dd313b23775006c839570cd494"
+[traces.trace]
+path = "runs/7788a3382acd4607a37f91dda50423e7/trace.json"
+sha256 = "67e3d0ad912cdfc4d80e83a1294edf8bba50639eff4b797a64cdb328f732271b"
+
+[[traces]]
+id = "19c42f56f8c34010a6c8a31cbb177f3a"
+[traces.request]
+path = "runs/19c42f56f8c34010a6c8a31cbb177f3a/request.json"
+sha256 = "015232d5274d636b633738f10126adc687b0770bc34304ec134fac5737a38f56"
+[traces.state]
+path = "runs/19c42f56f8c34010a6c8a31cbb177f3a/run.json"
+sha256 = "92356289d4fff8378d9af5c2fb181f5eec0abecc8aa760ac76f07c70dfc6bc6b"
+[traces.trace]
+path = "runs/19c42f56f8c34010a6c8a31cbb177f3a/trace.json"
+sha256 = "0085a3a325d1c4a906182cc76b699e07691c273f6a14dcd14d53755593e5a911"

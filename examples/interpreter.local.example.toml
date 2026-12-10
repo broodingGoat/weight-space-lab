@@ -1,0 +1,13 @@
+# Dedicated workbench configuration. Copy to workspaces/interpreter.toml.
+# Does not configure or restart the local model server.
+[interpreter]
+enabled = true
+endpoint = "http://127.0.0.1:11434/v1/chat/completions"
+model = "qwen3:8b"
+max_output_tokens = 2500
+max_calls_per_job = 3
+timeout_seconds = 90
+
+# Later, configure a dedicated server-side credential by its environment name.
+# The key value never belongs in this file, browser or evidence packet.
+key_env = ""

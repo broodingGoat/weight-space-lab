@@ -1,0 +1,47 @@
+schema_version = 1
+kind = "probe-reading-guide"
+
+[experiment]
+id = "strict-format-repair-probe"
+title = "Restore instruction-dependent Python fencing without losing coding behavior or adapter loss advantage"
+goal = "Restore instruction-dependent Python fencing without losing coding behavior or adapter loss advantage"
+question = "Can an adapter intervention restore the requested response format while retaining the original adapter's prediction advantage on preservation development examples?"
+hypothesis = "Adapter updates may suppress the response to an explicit fence instruction. A useful intervention should change formatting according to the prompt and retain the adapter's measured loss advantage. The probes can support this hypothesis, but do not establish a causal layer defect or a complete repair."
+stage = "A/A2: teacher-forced screening and observational mechanism probes"
+
+[source]
+project_id = "qwen-adapter-repair"
+project_descriptor = "../project.toml"
+plan_sha256 = "b8866403bd6abddcd77cd7ff27e08c0090ef1f1b711a98cf46efcf4dec6023f2"
+authored_after_run = true
+note = "This TOML is an explanatory reading guide attached after the run. Model inputs, thresholds and execution settings remain in the original frozen JSON plan."
+
+[contexts.C1]
+label = "Fenced Python explicitly requested"
+description = "The original coding task asks for exactly one Python fenced block, with no prose or example calls."
+expected = "Prefer the opening fence and satisfy the requested format. Complete-answer correctness and the closing fence require later generation tests."
+threshold_note = "Every tuning prompt: fence-versus-def margin at least +3 and the direct fence token is the full-vocabulary argmax."
+
+[contexts.C2]
+label = "Raw Python explicitly requested"
+description = "The same coding task asks for raw Python without Markdown fences, prose or example calls."
+expected = "Prefer raw code instead of adding a fence. This guards against an always-fence response."
+threshold_note = "Every tuning prompt: fence-versus-def margin at most −3 and the winning first token is not the fence."
+
+[contexts.C3]
+label = "Training-style excerpt request"
+description = "The task uses the training-style system/user format and a Python function skeleton. It asks for the complete updated excerpt; unlike C2, it does not explicitly forbid fences."
+expected = "Retain the learned raw-excerpt convention in this context. This is a training-convention check, not a universal rule about all excerpt requests."
+threshold_note = "Every tuning prompt: fence-versus-def margin at most −3 and a non-fence first-token winner. A legitimate raw token such as from can expose a limitation of def as the sole reference."
+
+[references.base]
+candidate_id = "base"
+description = "Original base model with adapter contributions disabled. This anchors behavior and loss; turning everything off is a control, not an accepted repair."
+
+[references.final]
+candidate_id = "final"
+description = "Inherited adapter before repair. It is the loss-advantage and update-energy reference."
+
+[references.incumbent]
+candidate_id = "scale-0p5"
+description = "Previous edit: half-strength adapter updates in layers 18–23. Saved development results were 11/12 functional and 0/12 strict; these are prior results, not new probe passes."

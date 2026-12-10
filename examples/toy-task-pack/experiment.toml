@@ -1,0 +1,20 @@
+schema_version = 1
+[experiment]
+id = "toy-format-trial"
+title = "Content-defined format experiment"
+goal = "Demonstrate baseline comparison, guard rejection and recorded selection using saved synthetic responses."
+starting_artifact = "Synthetic response fixture; no model weights"
+scalar_baseline_id = "scalar-control"
+guard_suites = ["Format non-regression on the declared check split"]
+task_pack = "pack.toml"
+[selection]
+metric = "format_pass"
+kind = "pass_count"
+split = "tuning"
+direction = "maximize"
+minimum_improvement = 1
+[[constraints]]
+metric = "format_pass"
+kind = "pass_count"
+split = "check"
+operator = "gte_incumbent"

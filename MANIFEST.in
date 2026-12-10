@@ -1,0 +1,38 @@
+include README.md CONTRIBUTING.md SECURITY.md pyproject.toml config.example.toml
+recursive-include src/weight_space_lab *.py *.html *.css *.mjs
+recursive-include tool *.py *.html *.css *.js
+recursive-include tests *.py *.mjs *.cjs
+include docs/README.md docs/architecture.md docs/user-guide.md
+include docs/activation-integration.md docs/evaluation.md docs/runner-validation.md
+include docs/grouped-interventions.md docs/format-localization.md docs/programmer-loop.md
+recursive-include docs/maintainers *.md
+recursive-include docs/refactor *.md
+recursive-include examples/paired-execution *.toml *.json *.md
+recursive-include examples/toy-task-pack *.toml *.json *.md
+recursive-include examples/qwen-coding-regression *.json
+recursive-include examples/activation *.json
+recursive-include examples/interventions *.json
+recursive-include examples/edits *.py *.json
+include examples/README.md examples/intake.local.example.toml examples/interpreter.local.example.toml
+include scripts/check_release.py
+prune .git
+prune .venv
+prune .venv-lab
+prune runs
+prune weights
+prune measurements
+prune evaluation
+prune workspaces
+prune review-bundles
+prune local
+prune publishing
+prune docs/history
+prune docs/checkpoints
+prune docs/plans
+exclude config.local.toml model-inventory.json
+global-exclude __pycache__ *.py[cod] *.safetensors *.gguf *.pt *.bin *.log .env .env.*
+
+include tools/audit_adapter_weights.py
+
+recursive-include docs/papers *.md *.json
+recursive-include examples/qwen-adapter-repair *.md *.toml *.json

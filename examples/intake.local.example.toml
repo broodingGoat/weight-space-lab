@@ -1,0 +1,12 @@
+# Copy to workspaces/intake.toml. This does not install or start a model server.
+# lab start explicitly invokes this endpoint; evidence browsing does not.
+[intake]
+enabled = true
+endpoint = "http://127.0.0.1:11434/v1/chat/completions"
+model = "qwen3:8b"
+max_output_tokens = 2000
+# This is a per-intake-session allowance, including failed/uncertain requests.
+max_calls_per_job = 3
+timeout_seconds = 90
+# Optional dedicated environment-variable name. Never put the key value here.
+key_env = ""

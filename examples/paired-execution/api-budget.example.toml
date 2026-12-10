@@ -1,0 +1,9 @@
+# An illustration, not a price quote or spending authorization. All caps and
+# rates must be explicitly selected before lab api-budget init is invoked.
+model = "gpt-6-astra"
+max_requests = 4
+max_input_tokens = 1000000
+max_output_tokens = 100000
+max_usd = "SET_AUTHORIZED_USD_CAP"
+input_usd_per_million = "SET_PINNED_INPUT_PRICE"
+output_usd_per_million = "SET_PINNED_OUTPUT_PRICE"

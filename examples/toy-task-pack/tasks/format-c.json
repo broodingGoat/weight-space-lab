@@ -1,0 +1,24 @@
+{
+  "id": "format-c",
+  "prompt": "Return a Python function inside one Python code fence. This teaching fixture evaluates formatting and syntax only.",
+  "scorer": "diagnostic",
+  "fixtures": {
+    "known_good": [
+      {
+        "text": "```python\ndef identity(value):\n    return value\n```",
+        "expected": {
+          "format_pass": true,
+          "syntax_pass": true
+        }
+      }
+    ],
+    "known_bad": [
+      {
+        "text": "def identity(value):\n    return value",
+        "expected": {
+          "format_pass": false
+        }
+      }
+    ]
+  }
+}

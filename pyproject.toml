@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weight-space-lab"
+version = "0.1.0"
+description = "Local LoRA adapter regression experiments, evidence and edit provenance"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+gpu = [
+  "torch>=2.7,<3",
+  "transformers>=4.51,<5",
+  "accelerate>=1.2,<2",
+  "bitsandbytes>=0.45,<1",
+  "safetensors>=0.5,<1",
+  "peft>=0.20,<1",
+]
+
+trace = ["nnsight==0.8.4"]
+
+[project.scripts]
+weight-space-lab = "tool.server:main"
+lab = "weight_space_lab.cli:main"
+
+[tool.setuptools]
+package-dir = {weight_space_lab = "src/weight_space_lab"}
+
+[tool.setuptools.package-data]
+tool = ["web/*.html", "web/*.css", "web/*.js"]
+weight_space_lab = ["web/*.html", "web/*.css", "web/*.mjs"]
+
+[tool.setuptools.packages.find]
+where = [".", "src"]
+include = ["tool", "tool.*", "weight_space_lab", "weight_space_lab.*"]

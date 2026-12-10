@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "paper_status": "working_draft_partial_recovery",
+  "evidence": {
+    "measurements/first-edit-loop-ledger.json": {
+      "sha256": "3b9edd68fcee934a5e09da15e80cd45a92d336f227ca1cbf262b8a0d066bb827"
+    },
+    "measurements/grouped-interventions-summary.json": {
+      "sha256": "59ec04ed695ad1695e5c3c0dbe314e347009b35f651cd4248d05a209ced3f31e"
+    },
+    "measurements/first-api-programmer-trial.json": {
+      "sha256": "7750f935c6d58028e0bbbbf2b74c9ef16e464c4c750f36287a9f2cfaf5de3ffb"
+    },
+    "measurements/combined-edit-trial.json": {
+      "sha256": "24a1a5d3719c13bee02a4b4261c246cb12bc98198ef8ee9dde6d8aa942985558"
+    },
+    "measurements/format-localization-summary.json": {
+      "sha256": "bc08c4b381af0753c6f27b2d478c685a0bdd716d135b098d7d1860dc8dc14f0a"
+    },
+    "measurements/astra-format-edit-trial.json": {
+      "sha256": "8e5a0b2afa802ba3824e029a59e671f20aff1cdf2a53836c90e5014a5b9f247a"
+    },
+    "measurements/astra-candidate-activation-comparison.json": {
+      "sha256": "bf337bb434603b40823daf67a60ea29656981eda7da1e87811306b49d5ee9f61"
+    },
+    "workspaces/strict-repair/4833b726e7684aada90056000962c638/checkpoint.md": {
+      "sha256": "9fe43c7f2019b492d4aa67d943c9297132adf0e9adfcd87d40d364759e58b3d5"
+    },
+    "workspaces/strict-repair/4833b726e7684aada90056000962c638/strict-repair-probes.json": {
+      "sha256": "15c064f2487239b846eb35c3a922dccf454395fe4807bd68f268b574b14f15ae"
+    }
+  },
+  "coding_results": [
+    {
+      "id": "base",
+      "functional_passes": 12,
+      "strict_passes": 12,
+      "tasks": 12,
+      "category": "base_anchor",
+      "historically_accepted": false
+    },
+    {
+      "id": "final",
+      "functional_passes": 3,
+      "strict_passes": 0,
+      "tasks": 12,
+      "category": "checkpoint_rollback",
+      "historically_accepted": false
+    },
+    {
+      "id": "checkpoint-21",
+      "functional_passes": 10,
+      "strict_passes": 0,
+      "tasks": 12,
+      "category": "checkpoint_rollback",
+      "historically_accepted": false
+    },
+    {
+      "id": "scale-0p5",
+      "functional_passes": 11,
+      "strict_passes": 0,
+      "tasks": 12,
+      "category": "programmed_edit",
+      "historically_accepted": true
+    },
+    {
+      "id": "programmer-001",
+      "functional_passes": 9,
+      "strict_passes": 0,
+      "tasks": 12,
+      "category": "programmed_edit",
+      "historically_accepted": false
+    },
+    {
+      "id": "half-plus-astra",
+      "functional_passes": 10,
+      "strict_passes": 0,
+      "tasks": 12,
+      "category": "programmed_edit",
+      "historically_accepted": false
+    },
+    {
+      "id": "astra-format-001",
+      "functional_passes": 10,
+      "strict_passes": 0,
+      "tasks": 12,
+      "category": "programmed_edit",
+      "historically_accepted": false
+    }
+  ],
+  "strict_confirmation": "not_completed_in_sources",
+  "retained_loss_advantage_bottom_24": 0.8390370545612602,
+  "bottom_24_update_energy_retained": 0.3521357651968666,
+  "privacy_capability_retention": "unmeasured",
+  "clean_holdout_used": false
+}

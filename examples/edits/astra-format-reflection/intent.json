@@ -1,0 +1,160 @@
+{
+  "actual_edit_geometry_NON_CAUSAL": [
+    {
+      "change_update_frobenius_norm": 1.048172611902949,
+      "float32_change_numerical_rank_at_1e-6": 2,
+      "measured_projection_adapter_off_mean_log_odds_gain": 1.234375,
+      "module": "base_model.model.model.layers.35.mlp.down_proj",
+      "proposed_update_frobenius_norm": 0.5545612195198467,
+      "raw_tensor_bytes": 262144,
+      "reflected_modes": 2,
+      "relative_B_step": 1.8293425585805096,
+      "relative_update_step": 1.8900935999797583,
+      "remaining_mode_gain": 1.0,
+      "selected_B_name": "base_model.model.model.layers.35.mlp.down_proj.lora_B.weight",
+      "selected_mode_gain": -1.0,
+      "selected_sign_reversal_relative_error": 5.195211691709531e-10,
+      "selection_boundary_singular_value_ratio": 3.4753608545617327,
+      "source_selected_energy_fraction": 0.8931134541905182,
+      "source_to_proposed_B_cosine": -0.6732470985151712,
+      "source_to_proposed_update_cosine": -0.7862269084981864,
+      "source_update_frobenius_norm": 0.554561219568266,
+      "unchanged_A_name": "base_model.model.model.layers.35.mlp.down_proj.lora_A.weight",
+      "unchanged_modes": 14,
+      "unselected_output_complement_relative_drift": 2.0981692185996772e-08
+    },
+    {
+      "change_update_frobenius_norm": 1.1062111610119172,
+      "float32_change_numerical_rank_at_1e-6": 1,
+      "measured_projection_adapter_off_mean_log_odds_gain": 0.59375,
+      "module": "base_model.model.model.layers.17.mlp.up_proj",
+      "proposed_update_frobenius_norm": 0.7722845200340416,
+      "raw_tensor_bytes": 786432,
+      "reflected_modes": 1,
+      "relative_B_step": 1.3291039477956954,
+      "relative_update_step": 1.432388106004959,
+      "remaining_mode_gain": 1.0,
+      "selected_B_name": "base_model.model.model.layers.17.mlp.up_proj.lora_B.weight",
+      "selected_mode_gain": -1.0,
+      "selected_sign_reversal_relative_error": 2.2281450687590158e-10,
+      "selection_boundary_singular_value_ratio": 1.924438898880125,
+      "source_selected_energy_fraction": 0.5129339215752547,
+      "source_to_proposed_B_cosine": 0.11674134792560399,
+      "source_to_proposed_update_cosine": -0.025867843171036232,
+      "source_update_frobenius_norm": 0.7722845200783086,
+      "unchanged_A_name": "base_model.model.model.layers.17.mlp.up_proj.lora_A.weight",
+      "unchanged_modes": 15,
+      "unselected_output_complement_relative_drift": 2.360588916660571e-08
+    },
+    {
+      "change_update_frobenius_norm": 0.83678541616706,
+      "float32_change_numerical_rank_at_1e-6": 1,
+      "measured_projection_adapter_off_mean_log_odds_gain": 0.458333,
+      "module": "base_model.model.model.layers.17.mlp.down_proj",
+      "proposed_update_frobenius_norm": 0.5386196579955616,
+      "raw_tensor_bytes": 262144,
+      "reflected_modes": 1,
+      "relative_B_step": 1.373109915236754,
+      "relative_update_step": 1.5535738508267924,
+      "remaining_mode_gain": 1.0,
+      "selected_B_name": "base_model.model.model.layers.17.mlp.down_proj.lora_B.weight",
+      "selected_mode_gain": -1.0,
+      "selected_sign_reversal_relative_error": 3.683112849787508e-10,
+      "selection_boundary_singular_value_ratio": 2.292096110033048,
+      "source_selected_energy_fraction": 0.6033979274862981,
+      "source_to_proposed_B_cosine": 0.05728458038317211,
+      "source_to_proposed_update_cosine": -0.20679585493430724,
+      "source_update_frobenius_norm": 0.5386196579723155,
+      "unchanged_A_name": "base_model.model.model.layers.17.mlp.down_proj.lora_A.weight",
+      "unchanged_modes": 15,
+      "unselected_output_complement_relative_drift": 2.1723835384771837e-08
+    }
+  ],
+  "behavioral_improvement_claimed": false,
+  "candidate": "dominant-output-reflection-L35down-r2-L17up-r1-L17down-r1",
+  "evaluation_status": "UNVERIFIED: no forward/generation evaluation here. Host evaluation on six frozen tuning plus six reused check tasks and fresh-process save/reload remain pending.",
+  "fresh_process_reload_verified_here": false,
+  "intended_behavior": "Restore exactly one requested Python fenced response while retaining coding correctness.",
+  "joint_relative_update_step": 1.591011934946203,
+  "limitations": [
+    "Geometric prominence is not demonstrated mode-level causality.",
+    "No fixed early/middle/late formatting-role assumption.",
+    "No captured module-input X; no activation-null constraint imposed or fabricated.",
+    "No mathematical functional-preservation claim.",
+    "Finite tuning tests do not establish general correctness.",
+    "No check or holdout prompts/outcomes were available or used."
+  ],
+  "magnitude_justification": [
+    "L35 down uses both leading modes: together 89.311345% of update energy, with a substantial gap after mode 2. Selecting just one would split the close pair.",
+    "L17 up/down use only mode 1: respectively 51.293392% and 60.339793% of update energy, each separated from mode 2.",
+    "A complete reflection is a deliberate, uncalibrated extrapolation beyond the unsuccessful off interventions. It is not an estimated causal optimum.",
+    "Gain -1 is the strongest reversal within the chosen absolute-gain-at-most-one budget. Ideal B and update singular values/norms are preserved; float32 proposals are checked numerically. No mode is amplified.",
+    "This is bounded, NOT a small perturbation: each relative update step is 2*sqrt(selected_energy), at most 2. Actual sizes are recorded below.",
+    "Orthogonal complements are retained geometrically. This does not establish retention of coding functionality or identify formatting-specific modes."
+  ],
+  "saved_tensor_count": 3,
+  "schema_version": 1,
+  "selected_names": [
+    "base_model.model.model.layers.35.mlp.down_proj.lora_B.weight",
+    "base_model.model.model.layers.17.mlp.up_proj.lora_B.weight",
+    "base_model.model.model.layers.17.mlp.down_proj.lora_B.weight"
+  ],
+  "stage": "saved_and_same_process_CPU_readback_verified",
+  "starting_artifact": {
+    "additional_half_strength_operation": false,
+    "alpha_over_r": 2.0,
+    "identity_validation": "Selected source numerical fingerprints checked against actual inspection; packet file SHA256 quoted, not independently rehashed.",
+    "load_original_meaning": "saved HALF-STRENGTH adapter",
+    "packet_weight_sha256": "2a442ed6a690708869ffcf78c1b8a22856779b8b4a4519e1a80a52c26e5189b0",
+    "parent_candidate": "scale-0p5"
+  },
+  "transformation": {
+    "U_k": "Leading left singular vectors of (alpha/r) * B_source @ A_source",
+    "formula": "B_new = B_source - 2 * U_k @ (U_k.T @ B_source)",
+    "implementation": "Thin QR and 16x16 SVD; no dense update or projector.",
+    "non_scalar": true,
+    "selected_gain": -1.0,
+    "unselected_gain": 1.0
+  },
+  "tuning_evidence": {
+    "base": "Fenced responses on all six supplied tuning examples.",
+    "causal_scope": "Adapter-off effects are conditional whole-projection intervention evidence, not demonstrated effects of individual singular modes; combinations need not add.",
+    "compensation_points": "Whole-layer base activation patches gave mean gains 40.182292 at L35 and 14.598958 at L17. These replace accumulated states and are not evidence that local adapter modes account for those gains.",
+    "half_strength_baseline": {
+      "format": 0,
+      "functional": 6,
+      "strict": 0,
+      "tasks": 6
+    },
+    "layer_17_MLP_off": {
+      "format": 0,
+      "functional": 6,
+      "strict": 0,
+      "tasks": 6
+    },
+    "projection_effects": "All three selected projection-off interventions increased fence-vs-bare first-token odds on all six tuning prompts, but each restored fence argmax on 0/6.",
+    "whole_block_17_off": {
+      "format": 0,
+      "functional": 6,
+      "strict": 0,
+      "tasks": 6
+    },
+    "whole_block_35_off": {
+      "format": 0,
+      "functional": 6,
+      "strict": 0,
+      "tasks": 6
+    }
+  },
+  "unchanged": [
+    "All source matrices",
+    "All LoRA A factors",
+    "All unselected LoRA B factors",
+    "Base projections",
+    "Embeddings",
+    "Norms",
+    "Tokenizer",
+    "LM head"
+  ],
+  "write_scope": "Only the three listed LoRA B copies."
+}

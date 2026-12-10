@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "category": "programmed_edit",
+  "operator": "zero_lora_B",
+  "layers": [18, 19, 20, 21, 22, 23],
+  "modules": "all",
+  "rationale": "Persist the previously observed layer-18-23 intervention; test generalization without selecting a new edit from development outcomes.",
+  "fit_parameters": false
+}

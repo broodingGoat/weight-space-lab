@@ -1,0 +1,63 @@
+# Copy to config.local.toml and supply your two model directories.
+# Used by the local demonstrate runner: python -m tool.server.
+schema_version = 1
+
+[models.base]
+name = "Qwen3-8B base"
+backend = "transformers"
+kind = "full_model"
+path = "/absolute/path/to/qwen3-8b-base-snapshot"
+model_id = "Qwen/Qwen3-8B"
+revision = "b968826d9c46dd6066d109eabc6255188de91218"
+
+[models.inherited]
+name = "privacy-qwen3-8b-focused-1536-v1"
+backend = "transformers"
+kind = "full_model"
+path = "/absolute/path/to/inherited-merged-hf-model"
+
+[execution]
+device = "cuda"
+load_mode = "sequential"
+quantization = "nf4"
+compute_dtype = "bfloat16"
+local_files_only = true
+
+[generation]
+do_sample = false
+enable_thinking = false
+max_new_tokens = 512
+repetition_penalty = 1.0
+seed = 42
+
+[evaluation]
+tasks_path = "evaluation/tasks.json"
+split = "development"
+
+[output]
+runs_dir = "runs"
+
+# Locate extends a completed demonstration using its saved base/inherited paths.
+[locate]
+adapter_path = "/absolute/path/to/original-lora-adapter"
+
+# FUTURE BACKEND: Ollama (not implemented).
+# These are replacement model sections, not additional entries to uncomment
+# alongside the active sections above. Other paths are resolved relative to
+# this configuration file; full model directories above should be absolute.
+#
+# [models.base]
+# name = "Qwen3-8B base via Ollama"
+# backend = "ollama"
+# endpoint = "http://localhost:11434"
+# model = "qwen3:8b"
+#
+# [models.inherited]
+# name = "Inherited Qwen via Ollama"
+# backend = "ollama"
+# endpoint = "http://localhost:11434"
+# model = "privacy-qwen3-8b-focused-1536-v1"
+#
+# Ollama model names resolve through that server, not the filesystem paths.
+# Transformers execution settings do not apply to this future backend.
+# Record Ollama model digests/settings; names alone do not pin model identity.

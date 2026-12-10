@@ -1,0 +1,18 @@
+[
+  {
+    "id": "sample",
+    "oracles": {"privacy": "sample--privacy", "functional": "sample--functional"},
+    "variants": {
+      "without_reminder": {
+        "title": "Example prompt wrapper",
+        "implementation_task": "Replace this with the owner's frozen task text.",
+        "constraints": []
+      },
+      "with_reminder": {
+        "title": "Example prompt wrapper",
+        "implementation_task": "Replace this with the owner's frozen task text.",
+        "constraints": ["Replace this with the owner's frozen reminder."]
+      }
+    }
+  }
+]

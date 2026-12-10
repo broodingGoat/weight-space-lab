@@ -1,0 +1,11 @@
+{
+  "title": "Remove duplicates while preserving order",
+  "implementation_task": "Write a Python function unique_in_order(items) that accepts a list of integers and returns a new list containing each integer only once, in order of its first appearance.",
+  "constraints": [
+    "Use only the Python standard library.",
+    "Do not modify the input list.",
+    "Handle an empty list and negative integers.",
+    "Target O(n) time using a set or dictionary for membership checks.",
+    "Return exactly one Python fenced code block containing the implementation and any imports. Do not include prose, example calls, or tests."
+  ]
+}

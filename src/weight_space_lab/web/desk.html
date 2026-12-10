@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lab-token" content="__LAB_TOKEN__">
+  <meta name="lab-base" content="__LAB_BASE__">
+  <title>Weight Space Lab · Investigation desk</title>
+  <link rel="stylesheet" href="__LAB_BASE__/desk.css">
+  <script type="module" src="__LAB_BASE__/desk.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><a id="home" class="brand" href="__LAB_BASE__/">W·S LAB</a><span>Investigation desk</span><span class="saved-label">SAVED EVIDENCE · READ ONLY</span><a href="__LAB_BASE__/">Original workbench</a></header>
+  <p id="notice" role="alert" hidden></p>
+  <div class="app-shell">
+    <aside><label class="project-field">Project<select id="project-picker" aria-label="Project"></select></label><nav id="navigation" aria-label="Investigation views"></nav><p class="sidebar-note">Task → result → intervention → evidence</p></aside>
+    <main>
+      <header class="project-heading"><p class="eyebrow">INVESTIGATION DESK</p><h1 id="project-title">Loading saved evidence…</h1><p id="project-goal"></p></header>
+      <section id="comparison-context" aria-label="Comparison context"></section>
+      <div id="content"></div>
+      <footer>Saved evidence only. Browsing does not load models, run tests or edit weights. Missing captures and timings remain unavailable.</footer>
+    </main>
+  </div>
+</body>
+</html>

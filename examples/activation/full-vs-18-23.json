@@ -1,0 +1,13 @@
+{
+  "intervention": {
+    "layers": [18, 19, 20, 21, 22, 23],
+    "modules": "all",
+    "operation": "scale",
+    "values": [0.0],
+    "grouping": "together"
+  },
+  "capture_layers": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 35],
+  "last_tokens": 8,
+  "continuation": "prompt",
+  "continuation_tokens": 0
+}

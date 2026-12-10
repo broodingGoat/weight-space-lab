@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lab-token" content="__LAB_TOKEN__">
+  <title>Weight Space Lab · Demonstrate</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="/" class="brand">W<span class="brand-dot">·</span>S LAB</a>
+    <p class="eyebrow">LOCAL MODEL WORKBENCH</p>
+    <nav aria-label="Workspace">
+      <a class="nav-item" href="/workbench/">Projects · saved evidence</a>
+      <a id="edit-nav" class="nav-item" href="#weight-edit">Functional repair</a>
+      <a id="format-nav" class="nav-item" href="#format-localization">Response format</a>
+      <a id="demo-nav" class="nav-item selected" href="#demonstrate">Single-task comparison</a>
+      <a id="config-nav" class="nav-item" href="#configuration">Model configuration</a>
+      <a class="nav-item" href="#validation">Evidence checks</a>
+      <a class="nav-item" href="#history">Saved runs</a>
+    </nav>
+    <div class="roadmap"><p class="eyebrow">AVAILABLE LOCALLY</p><p>Saved adapter edits</p><p>Functional evaluation</p><p>NNsight activation comparison</p><span>API programmer · CLI, evidence in UI</span></div>
+    <div class="local-note">Runs on your machine.<br>Model files stay local.</div>
+  </aside>
+  <main id="demonstrate">
+    <header><div><p class="eyebrow">LOCAL MODEL WORKBENCH</p><h1 id="workspace-title">Demonstrate</h1><p id="workspace-subtitle" class="subtitle">One task. Two models. Inspect the difference.</p></div><span class="version">LOCAL / v0.1</span></header>
+    <section id="repair-context" class="setup repair-context" hidden aria-labelledby="repair-context-title">
+      <h2 id="repair-context-title">Repair progress</h2>
+      <p class="measurement-note">Restore coding correctness and instruction following while preserving the improvements already measured. Response-format investigations extend the saved functional-repair experiments.</p>
+      <p id="repair-summary" class="measurement-note"></p>
+      <div class="table-scroll"><table class="case-table"><thead><tr><th>Saved model / edit</th><th>Functional</th><th>Strict combined</th></tr></thead><tbody id="repair-ledger"></tbody></table></div>
+      <p id="repair-phase" class="hint"></p>
+    </section>
+    <div class="workspace-picker"><label for="run-picker">Open a saved experiment or comparison</label><select id="run-picker"><option value="">Loading saved runs…</option></select></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="format-localization" class="setup" hidden aria-labelledby="format-title">
+      <div class="section-heading"><div><p class="eyebrow">RESPONSE FORMAT · CAUSAL SCREEN</p><h2 id="format-title">Response format · fence localization</h2></div><button id="format-start" class="primary" disabled>Start prepared localization</button></div>
+      <p id="format-status" role="status"></p><p id="format-identity" class="measurement-note"></p>
+      <p>Screen all blocks on six tuning prompts, then narrow to attention, MLP and individual adapter projections. Base activation replacement tests compensation; it does not prove the replaced block caused the failure. Base layers remain active and weight files stay unchanged.</p>
+      <p id="format-controls" class="hint"></p>
+      <h3>Block screen</h3><p class="hint">Log-odds gain compares direct opening-fence tokens with saved bare-code start tokens, averaged across six tuning prompts. It is a first-token diagnostic. Complete generated responses determine format and functional success.</p>
+      <div class="table-scroll"><table class="case-table"><thead><tr><th>Layer</th><th>Intervention</th><th>Mean log-odds gain</th><th>Fence first / 6</th></tr></thead><tbody id="format-layers"></tbody></table></div>
+      <h3>Projection candidates</h3><div class="table-scroll"><table class="case-table"><thead><tr><th>Layer</th><th>Adapter contributions off</th><th>Mean log-odds gain</th><th>Fence first / 6</th></tr></thead><tbody id="format-projections"></tbody></table></div>
+      <h3>Generated-answer confirmation</h3><div class="table-scroll"><table class="case-table"><thead><tr><th>Intervention</th><th>Partition</th><th>Functional</th><th>Format</th><th>Strict</th></tr></thead><tbody id="format-generations"></tbody></table></div>
+      <p id="format-conclusion" class="measurement-note"></p>
+      <section id="format-handoff" hidden><h3>Astra evidence handoff</h3><p id="format-handoff-status" class="measurement-note"></p><p id="format-handoff-scope" class="hint"></p><button id="format-open-edit" class="secondary" hidden>Open resulting weight-edit experiment</button><details><summary>Actual provider receipts, returned Python and CPU execution</summary><pre id="format-handoff-evidence"></pre></details></section>
+      <details><summary>Exact configuration, identity audit, controls and per-task measurements</summary><pre id="format-evidence"></pre></details>
+    </section>
+    <section id="weight-edit" class="setup" aria-labelledby="edit-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">PERSISTENT WEIGHT EDIT · PROGRAMMED EXPERIMENT</p><h2 id="edit-title">Functional repair · saved weight edits</h2></div><button id="edit-start" class="primary" disabled>Start prepared experiment</button></div>
+      <p id="edit-status" role="status"></p>
+      <p id="edit-trial-candidate" class="measurement-note" hidden></p>
+      <div id="edit-overview" class="overview-grid" aria-label="Experiment results"></div>
+      <p id="edit-selection" class="measurement-note"></p>
+      <details><summary>Frozen selection rule and evaluation scope</summary><p id="edit-rule"></p><p>Functional = all saved executable cases pass after lenient code extraction. Format = exact Python fence and function contract. Strict = format and functional correctness together. Six tuning tasks guide selection; six reused check tasks confirm it. These small development results do not establish general capability or privacy preservation.</p></details>
+      <h3>Candidate ledger</h3><p class="hint">Functional checks test code behavior. Strict passes require those same checks plus the requested single Python fenced code block and function contract. Choose a candidate, then a task, to see its format verdict and failing cases.</p>
+      <div class="table-scroll"><table class="case-table"><thead><tr><th>Candidate</th><th>Parent / reference</th><th>Tuning function</th><th>Tuning strict</th><th>Check function</th><th>Check strict</th><th>Update energy retained</th><th>Selection decision</th></tr></thead><tbody id="edit-ledger"></tbody></table></div>
+      <article class="candidate-inspector" aria-labelledby="candidate-heading">
+      <h3 id="candidate-heading">Selected candidate</h3><p id="edit-change"></p>
+      <dl class="candidate-facts"><dt>Category</dt><dd id="edit-category"></dd><dt>Parent / reference</dt><dd id="edit-parent"></dd><dt>Decision</dt><dd id="edit-decision"></dd><dt>Selected artifact</dt><dd><code id="edit-artifact"></code></dd></dl>
+      <p id="edit-identity" class="hint"></p><p id="edit-controls" class="measurement-note"></p>
+      <p class="hint">Retained energy measures the squared size of effective LoRA updates relative to the original final adapter. It is not a measure of retained capabilities.</p>
+      <details><summary>Exact saved edit specification</summary><pre id="edit-spec"></pre></details>
+      </article>
+      <p id="edit-summary" class="measurement-note">Generate and score the fixed comparison before drawing a conclusion.</p>
+      <section id="programmer-evidence" hidden aria-labelledby="programmer-title"><h3 id="programmer-title">External programmer evidence</h3><p id="programmer-status" class="measurement-note"></p><p id="programmer-scope" class="hint"></p><details><summary>Provider attempts, statuses and token usage</summary><pre id="programmer-attempts"></pre></details><div id="programmer-programs"></div></section>
+      <h3>Task outcomes</h3><p class="hint">Choose a task cell to compare the frozen prompt, raw responses, extracted code, format and failing tests. This reads saved evidence and starts no inference.</p>
+      <div class="table-scroll"><table class="case-table"><thead><tr><th>Task</th><th>Base</th><th>Original adapter</th><th id="edit-candidate-column">Selected candidate</th></tr></thead><tbody id="edit-matrix"></tbody></table></div>
+      <section id="edit-response-panel" class="task-inspector" hidden aria-labelledby="edit-response-title"><h3 id="edit-response-title">Selected task</h3><p id="edit-task-partition" class="hint"></p><h4>Frozen implementation request and constraints</h4><pre id="edit-task-prompt"></pre><div id="edit-response" class="task-comparison-grid"></div><p id="edit-response-provenance" class="hint"></p></section>
+      <section class="candidate-trace" aria-labelledby="candidate-trace-title"><h3 id="candidate-trace-title">Compare selected edit with its parent</h3>
+      <p class="measurement-note">Use one saved development prompt with identical tokens on both adapters. Attention combines information across token positions; MLP transforms each position’s representation; residual is the decoder block’s output carried to the next block. The heatmap measures differences, not causal importance.</p>
+      <div class="intervention-fields"><label>Development task<select id="candidate-trace-task"></select></label><label>Capture layers<input id="candidate-capture-layers" value="16-25,35"></label><label>Final prompt token positions<input id="candidate-last-tokens" type="number" min="1" max="32" value="8"></label></div>
+      <button id="candidate-trace-preview" class="secondary" disabled>Preview candidate activation comparison</button><p id="candidate-trace-hint" class="hint"></p>
+      <div id="candidate-trace-plan" hidden><p id="candidate-trace-note"></p><details><summary>Exact adapter identities and trace configuration</summary><pre id="candidate-trace-json"></pre></details><button id="candidate-trace-start" class="primary">Run this activation comparison</button></div>
+      </section>
+      <details><summary>Candidate ledger, edit manifest and provenance</summary><pre id="edit-plan"></pre></details>
+      <p class="measurement-note">Original adapter and base weights are preserved. No gradient fitting of weights. The logit-gap direction uses an activation gradient probe and is labeled separately from the no-gradient edits. No holdout evaluation. Privacy retention remains unverified; coding improvement alone does not establish preservation.</p>
+    </section>
+    <details class="setup configuration-panel" id="configuration"><summary>Model configuration · advanced</summary><div aria-labelledby="setup-title">
+      <div class="section-heading"><h2 id="setup-title">Model configuration</h2><button id="check" class="secondary">Check setup</button></div>
+      <div class="model-grid">
+        <div><span class="role-label">BASE MODEL</span><strong id="base-name">Loading configuration…</strong><code id="base-path" class="model-path"></code></div>
+        <div><span class="role-label">INHERITED MODEL</span><strong id="inherited-name">Loading configuration…</strong><code id="inherited-path" class="model-path"></code></div>
+      </div>
+      <div class="setup-footer"><span id="profile">Sequential GPU comparison</span><span id="setup-result">Setup not checked</span></div>
+      <details><summary>Advanced configuration</summary><p>Edit this TOML file in VS Code. Changes apply to the next comparison.</p><code id="config-path"></code><pre id="config-summary"></pre><p>Both sides use the base tokenizer and chat template to hold the input constant. Model loading and quantization are recorded separately from generation.</p></details>
+    </div></details>
+    <section id="single-task-editor" class="task-section" aria-labelledby="task-heading">
+      <div class="section-heading"><div><p class="eyebrow">SHARED INPUT</p><h2 id="task-heading">Implementation task</h2></div><span id="save-state">Loading task…</span></div>
+      <label for="task-title">Task name</label><input id="task-title" type="text" maxlength="200">
+      <div class="editor-grid"><div><label for="implementation">What should the model implement?</label><textarea id="implementation" rows="8" spellcheck="false"></textarea></div><div><label for="constraints">Task constraints <span class="hint">One per line</span></label><textarea id="constraints" rows="8" spellcheck="false"></textarea></div></div>
+      <div class="file-row"><span>Task file</span><code id="task-path"></code></div>
+      <div id="conflict" class="notice" hidden>The file changed in VS Code. Reload it before saving; your browser draft has been preserved.</div>
+      <div class="actions"><button id="run" class="primary">Save &amp; compare</button><button id="save" class="secondary">Save task</button><button id="reload" class="quiet">Reload from disk</button><span class="hint">Edit here or in VS Code. Both use the same JSON file.</span></div>
+    </section>
+    <section id="locate" class="locate-section" aria-labelledby="locate-title">
+      <div class="section-heading"><div><p class="eyebrow">ASK A SPECIFIC QUESTION</p><h2 id="locate-title">Investigate</h2></div><button id="locate-preview" class="secondary" disabled>Investigate the merge step</button></div>
+      <p class="subtitle">Did merging introduce the failure? Start with the saved demonstration and test the unmerged adapter. This narrows one question; it does not locate a faulty layer.</p>
+      <div id="locate-plan" hidden>
+        <p id="locate-source" class="measurement-note"></p><code id="adapter-path"></code>
+        <div class="lineage" aria-label="Model artifact lineage">
+          <div><strong>Pinned base weights</strong><span>Existing control response</span></div>
+          <div><strong>Base + original adapter</strong><span>One new generation · no merge</span></div>
+          <div><strong>Merged inherited weights</strong><span>Existing inherited response</span></div>
+        </div>
+        <p class="measurement-note">The base feeds both branches: applying the adapter without merging, and the existing merged artifact. This shows artifact relationships, not neuron connectivity.</p>
+        <details><summary>Frozen task carried from the demonstration</summary><pre id="locate-task"></pre></details>
+        <div class="actions"><button id="locate-start" class="primary">Run one adapter comparison</button><span class="hint">Reuse 2 saved responses after verification · generate 1 new response</span></div>
+      </div>
+      <div id="evidence" class="evidence" hidden>
+        <dl><dt>Question</dt><dd id="evidence-question"></dd><dt>Experiment</dt><dd id="evidence-experiment"></dd><dt>Observation</dt><dd id="evidence-observation"></dd><dt>What this supports</dt><dd id="evidence-conclusion"></dd><dt>Still unknown</dt><dd id="evidence-limits"></dd></dl>
+      </div>
+      <fieldset id="intervention-editor"><legend>Configure adapter contributions</legend>
+        <p class="hint">Select a completed unmerged-adapter investigation. Multipliers are relative to the saved adapter strength; 0 is off and 1 is unchanged. Base layers always run.</p>
+        <div class="intervention-fields">
+          <label>Layers (zero-based; e.g. 18-23, or all)<input id="target-layers" value="18-23"></label>
+          <label>Modules<select id="target-modules"><option value="all">All adapted projections</option><option value="attention">Attention projections</option><option value="mlp">MLP projections</option></select></label>
+          <label>Individual projections (optional; comma-separated)<input id="target-projections" placeholder="q_proj, down_proj"></label>
+          <label>Operation<select id="operation"><option value="scale">Scale contribution</option><option value="disable">Disable contribution (×0)</option></select></label>
+          <label>Multipliers (comma-separated)<input id="strengths" value="0, 0.5, 1"></label>
+          <label>Grouping<select id="grouping"><option value="individual">One layer at a time</option><option value="grouped">Contiguous groups</option><option value="together">All selected layers together</option></select></label>
+          <label>Layers per contiguous group<input id="group-size" type="number" min="1" max="128" value="6"></label>
+        </div>
+        <div class="actions"><button id="ablation-preview" class="secondary" disabled>Preview intervention cases</button><button id="config-export" class="quiet">Save configuration file</button><label>Load configuration file <input id="config-import" type="file" accept=".json,application/json"></label></div>
+        <p class="hint">This run reuses the selected investigation's frozen prompt and decoding settings. Maximum 48 intervention cases plus three controls. Strength 1 intentionally repeats the unchanged adapter.</p>
+      </fieldset>
+      <div id="ablation-plan" hidden><p id="ablation-plan-text" class="measurement-note"></p><details><summary>Exact saved intervention configuration</summary><pre id="intervention-json"></pre></details><p class="measurement-note">Full-adapter replay, all-off, and restoration controls are included. Editing the configuration requires a new preview.</p><button id="ablation-start" class="primary">Run configured interventions</button></div>
+    </section>
+    <section id="activation-section" class="activation-section" aria-labelledby="trace-title">
+      <div class="section-heading"><div><p class="eyebrow">MATCHED INPUTS · LOCAL NNSIGHT</p><h2 id="trace-title">Activation comparison</h2></div></div>
+      <p id="trace-introduction" class="measurement-note">Compare the full adapter with one contribution intervention on identical token IDs. This captures activations; it does not patch activations or generate a new answer. Select a completed adapter investigation first.</p>
+      <p id="trace-candidate-source" class="measurement-note" hidden></p><button id="trace-back" class="secondary" hidden>Back to source experiment</button>
+      <details id="trace-prompt-context" hidden><summary>Frozen prompt for this comparison</summary><pre id="trace-shared-prompt"></pre></details>
+      <fieldset id="trace-editor"><legend>Trace configuration</legend><div class="intervention-fields">
+        <label>Intervention layers<input id="trace-layers" value="18-23"></label>
+        <label>Intervention modules<select id="trace-modules"><option value="all">All adapted projections</option><option value="attention">Attention</option><option value="mlp">MLP</option></select></label>
+        <label>Contribution multiplier<input id="trace-multiplier" type="number" min="0" max="1" step="0.1" value="0"></label>
+        <label>Capture layers (or all)<input id="capture-layers" value="16-25,35"></label>
+        <label>Capture final input positions<input id="trace-last-tokens" type="number" min="1" max="32" value="8"></label>
+        <label>Shared input<select id="trace-continuation"><option value="prompt">Prompt only · first response prediction</option><option value="base">Prompt + saved base continuation</option><option value="adapter">Prompt + saved adapter continuation</option></select></label>
+        <label>Supplied continuation tokens (ignored for prompt only)<input id="trace-continuation-count" type="number" min="1" max="32" value="8"></label>
+      </div><button id="trace-preview" class="secondary" disabled>Preview activation comparison</button></fieldset>
+      <div id="trace-plan" hidden><p id="trace-plan-note"></p><details><summary>Exact trace plan and shared token IDs</summary><pre id="trace-plan-json"></pre></details><button id="trace-start" class="primary">Run local NNsight probe &amp; comparison</button></div>
+      <div id="trace-results" hidden>
+        <p id="trace-state" role="status"></p><p id="trace-controls" class="measurement-note"></p>
+        <p id="trace-input-note" class="hint"></p><div id="trace-tokens" class="trace-tokens" aria-label="Captured input token positions"></div>
+        <p id="trace-legend" class="measurement-note"></p>
+        <div class="table-scroll"><table class="case-table heatmap"><thead id="trace-heat-head"></thead><tbody id="trace-heat-body"></tbody></table></div>
+        <p id="trace-detail" class="measurement-note" aria-live="polite">Select a heatmap cell for exact measurements.</p>
+        <h3>Next-token probabilities after the complete shared prefix</h3><p id="trace-distribution" class="hint"></p>
+        <div class="table-scroll"><table class="case-table"><thead><tr><th>Token</th><th id="trace-parent-column">Full adapter</th><th id="trace-candidate-column">Intervention</th><th>Difference</th></tr></thead><tbody id="trace-probabilities"></tbody></table></div>
+        <p class="measurement-note">Heatmap: activation differences, not importance scores. Token prefixes supplied here do not demonstrate natural generation or functional correctness. Model weights remain unchanged.</p>
+      </div>
+    </section>
+    <section id="ablation-results" class="ablation-section" hidden aria-labelledby="ablation-title">
+      <div class="section-heading"><h2 id="ablation-title">Adapter contribution interventions</h2><span id="ablation-controls" class="hint"></span></div>
+      <p class="measurement-note">Select a case to inspect its output and affected adapter layers. Python returned is a format observation, not a correctness verdict.</p>
+      <div class="table-scroll"><table class="case-table"><thead><tr><th>Case</th><th>Affected modules</th><th>Response</th><th>Same tokens as full adapter?</th><th>Time</th></tr></thead><tbody id="ablation-cases"></tbody></table></div>
+      <div id="layer-strip" class="layer-strip" aria-label="Disabled adapter layers for the selected case"></div>
+      <p class="hint">Filled cells: selected adapter contributions scaled in this case. Outlined cells: unchanged. Read the case label for module scope and multiplier. Base layers are always active.</p>
+      <h3 id="ablation-selected-title">Select a recorded case</h3><pre id="ablation-output" class="response"></pre>
+    </section>
+    <section id="comparison-section" class="comparison-section" aria-labelledby="comparison-title">
+      <div class="section-heading"><div><p class="eyebrow">RECORDED OUTPUTS</p><h2 id="comparison-title">Comparison</h2></div><div class="actions compact"><button id="export" class="secondary" disabled>Export JSON</button><button id="resume" class="secondary" disabled>Resume saved run</button><button id="cancel" class="secondary" disabled>Cancel run</button></div></div>
+      <div class="run-status" id="run-status" role="status"><div class="status-title"><span class="spinner" id="run-spinner" hidden aria-hidden="true"></span><span id="run-state">Ready for a comparison</span></div><span id="run-elapsed"></span><span id="run-progress">Models run sequentially to conserve GPU memory.</span></div>
+      <ol id="run-stages" class="run-stages" aria-label="Comparison stages" hidden>
+        <li><span class="step-indicator" aria-hidden="true"></span><span>Prepare &amp; load base<small>Waiting</small></span></li>
+        <li><span class="step-indicator" aria-hidden="true"></span><span>Generate base<small>Waiting</small></span></li>
+        <li><span class="step-indicator" aria-hidden="true"></span><span>Prepare &amp; load inherited<small>Waiting</small></span></li>
+        <li><span class="step-indicator" aria-hidden="true"></span><span>Generate inherited<small>Waiting</small></span></li>
+      </ol>
+      <p id="comparison-measurement-note" class="measurement-note">Single-task comparisons record generation, format, syntax and repetition. Functional scores for the fixed development suite appear in edit experiments; custom tasks need a matching test oracle.</p>
+      <p id="locate-caveat" class="measurement-note" hidden>These saved behavioral references do not by themselves locate a defect. Applying an adapter to a quantized base differs from quantizing merged weights; a difference alone does not prove a merge defect. Source/runtime checks must pass before reuse.</p>
+      <details id="reference-outputs" open><summary>Raw reference outputs and decoding details</summary>
+      <div class="results-grid" id="results-grid">
+        <article class="result"><div class="result-header"><span class="role-label">BASE</span><span id="base-state">Not run</span></div><div id="base-metrics" class="metrics"></div><pre class="response" id="base-response">The base model's response will appear here.</pre><details id="base-details" hidden><summary>Raw response &amp; measurement details</summary><pre id="base-raw"></pre><pre id="base-diagnostics"></pre></details></article>
+        <article class="result" id="adapter-result" hidden><div class="result-header"><span class="role-label">BASE + ADAPTER</span><span id="adapter-state">Not run</span></div><div id="adapter-metrics" class="metrics"></div><pre class="response" id="adapter-response">The unmerged adapter response will appear here.</pre><details id="adapter-details" hidden><summary>Raw response &amp; measurement details</summary><pre id="adapter-raw"></pre><pre id="adapter-diagnostics"></pre></details></article>
+        <article class="result"><div class="result-header"><span class="role-label">INHERITED</span><span id="inherited-state">Not run</span></div><div id="inherited-metrics" class="metrics"></div><pre class="response" id="inherited-response">The inherited model's response will appear here.</pre><details id="inherited-details" hidden><summary>Raw response &amp; measurement details</summary><pre id="inherited-raw"></pre><pre id="inherited-diagnostics"></pre></details></article>
+      </div>
+      <details id="snapshot" hidden><summary>Saved input for this comparison</summary><pre id="snapshot-content"></pre></details>
+      </details>
+    </section>
+    <details id="validation" class="setup evidence-panel"><summary>Evidence validation · supporting checks</summary><div aria-labelledby="validation-title">
+      <div class="section-heading"><div><p class="eyebrow">SAVED EVIDENCE</p><h2 id="validation-title">Evidence validation</h2></div><button id="validation-recheck" class="secondary">Recheck saved evidence</button></div>
+      <p id="validation-gate" role="status">Checking offline evaluation gate…</p>
+      <p id="validation-scope" class="measurement-note">Rechecks saved outputs and controls without generating new answers. This example strategy uses the original coding investigation.</p>
+      <div id="validation-checks" class="measurement-note"></div>
+      <div class="table-scroll"><table class="case-table"><thead><tr><th>Saved case</th><th>Strict format + tests</th><th>Lenient extraction + tests</th><th>Passed / executed tests</th></tr></thead><tbody id="validation-outcomes"></tbody></table></div>
+      <p class="hint">These supporting checks cover the earlier single-task investigation. The edit experiment ledger records the completed development/checkpoint search and fresh-process selected-artifact verification. Merge-equivalence and privacy retention remain unverified.</p>
+      <details><summary>Terminal reproduction and durable jobs</summary><pre>python -m tool.validation
+python -m tool.compare --config config.local.toml --detach
+python -m tool.compare --config config.local.toml --resume RUN_ID</pre><p>Jobs continue after the browser server exits. Resume reuses verified completed roles; an interrupted role starts again. After a job adds responses, score them with python -m tool.evaluation_cli before starting another job.</p></details>
+    </div></details>
+    <section id="history" aria-labelledby="history-title"><div class="section-heading"><h2 id="history-title">Saved experiments and comparisons</h2><button id="refresh-history" class="quiet">Refresh</button></div><div id="history-list" class="history-list">No saved runs yet.</div></section>
+    <footer>Saved evidence → explicit edits → measured outcomes. Original weights stay preserved.</footer>
+  </main>
+</body>
+</html>

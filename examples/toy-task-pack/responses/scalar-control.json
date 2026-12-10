@@ -1,0 +1,24 @@
+{
+  "candidate_id": "scalar-control",
+  "category": "scalar_baseline",
+  "weight_sha256": "31a930c11120a40fc199e4c05b32d1df3aec44c72c617a539fb62cfdbc932904",
+  "origin": "Synthetic saved-response fixture; this hash identifies no real adapter weights",
+  "responses": [
+    {
+      "task_id": "format-a",
+      "text": "```python\ndef identity(value):\n    return value\n```"
+    },
+    {
+      "task_id": "format-b",
+      "text": "def identity(value):\n    return value"
+    },
+    {
+      "task_id": "format-c",
+      "text": "```python\ndef identity(value):\n    return value\n```"
+    },
+    {
+      "task_id": "format-d",
+      "text": "def identity(value):\n    return value"
+    }
+  ]
+}

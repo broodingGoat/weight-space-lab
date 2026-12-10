@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "project_id": "qwen-adapter-repair",
+  "measurement_sha256": "8e5a0b2afa802ba3824e029a59e671f20aff1cdf2a53836c90e5014a5b9f247a",
+  "source_root": "../..",
+  "sources": {
+    "groups": {
+      "path": "measurements/grouped-interventions-summary.json",
+      "sha256": "59ec04ed695ad1695e5c3c0dbe314e347009b35f651cd4248d05a209ced3f31e",
+      "kind": "json"
+    },
+    "sweeps": {
+      "path": "measurements/first-edit-loop-ledger.json",
+      "sha256": "3b9edd68fcee934a5e09da15e80cd45a92d336f227ca1cbf262b8a0d066bb827",
+      "kind": "json"
+    },
+    "format-probes": {
+      "path": "measurements/format-localization-summary.json",
+      "sha256": "bc08c4b381af0753c6f27b2d478c685a0bdd716d135b098d7d1860dc8dc14f0a",
+      "kind": "json"
+    },
+    "first-programmer": {
+      "path": "measurements/first-api-programmer-trial.json",
+      "sha256": "7750f935c6d58028e0bbbbf2b74c9ef16e464c4c750f36287a9f2cfaf5de3ffb",
+      "kind": "json"
+    },
+    "composition": {
+      "path": "measurements/combined-edit-trial.json",
+      "sha256": "24a1a5d3719c13bee02a4b4261c246cb12bc98198ef8ee9dde6d8aa942985558",
+      "kind": "json"
+    },
+    "format-edit": {
+      "path": "measurements/astra-format-edit-trial.json",
+      "sha256": "8e5a0b2afa802ba3824e029a59e671f20aff1cdf2a53836c90e5014a5b9f247a",
+      "kind": "json"
+    },
+    "first-program": {
+      "path": "examples/edits/astra-singular-mode-removal/edit.py",
+      "sha256": "ccbb42ef9780a38768231d67ce1c27f7374314a655e5edb8f6ea965523533224",
+      "kind": "text"
+    },
+    "format-program": {
+      "path": "examples/edits/astra-format-reflection/edit.py",
+      "sha256": "36d3e4dbd5187368addf2039bf6751ec00d6298967f61e49c1039dbdcc377a83",
+      "kind": "text"
+    }
+  },
+  "candidates": {
+    "base": {
+      "weight_sha256": null,
+      "operator": "Reference anchor",
+      "summary": "Unmodified base model; no adapter edit.",
+      "magnitude": "No intervention specification applies.",
+      "outcome": "12/12 functional and strict in the saved development results.",
+      "motivation_ids": [],
+      "source_ids": []
+    },
+    "final": {
+      "weight_sha256": "93b793920f3e8b5f6617bd5ca50409fdec99d2fe56f985781195f9a822263766",
+      "operator": "Inherited adapter",
+      "summary": "Original inherited final adapter, before repair edits.",
+      "magnitude": "This is the starting artifact, not an edit candidate.",
+      "outcome": "3/12 functional, 0/12 strict.",
+      "motivation_ids": [
+        "functional-groups"
+      ],
+      "source_ids": [
+        "sweeps"
+      ]
+    },
+    "checkpoint-21": {
+      "weight_sha256": "a1b269212725aed698d2d3342c9ca32b9fcc9ab0ec8aafe374b807f8c8f4d158",
+      "operator": "Checkpoint rollback",
+      "summary": "Use the adapter saved at training step 21 instead of the final training artifact.",
+      "magnitude": "Earlier checkpoint selection; no new tensor transformation.",
+      "outcome": "10/12 functional, 0/12 strict. Rollback baseline, not a programmed repair.",
+      "motivation_ids": [
+        "functional-sweeps"
+      ],
+      "source_ids": [
+        "sweeps"
+      ]
+    },
+    "scale-0p5": {
+      "weight_sha256": "2a442ed6a690708869ffcf78c1b8a22856779b8b4a4519e1a80a52c26e5189b0",
+      "operator": "Scale LoRA B",
+      "summary": "Multiply B by 0.5 in all seven projections of layers 18–23 inclusive (42 modules).",
+      "magnitude": "B_new = 0.5 B_parent on selected modules. A and base matrices unchanged.",
+      "outcome": "11/12 functional, 0/12 strict. Pinned scalar baseline.",
+      "motivation_ids": [
+        "functional-groups",
+        "functional-sweeps"
+      ],
+      "source_ids": [
+        "sweeps"
+      ]
+    },
+    "programmer-001": {
+      "weight_sha256": "7999834f1aec3b0a43976631ab10221ca6e05728bdea493c084cdb23f00e0142",
+      "operator": "Remove leading update modes",
+      "summary": "Remove one leading effective-update singular mode in L1 up_proj, L6 down_proj, L18 down_proj and L20 down_proj.",
+      "magnitude": "B_new = B_parent - u (uᵀ B_parent) in each of four modules; A and base unchanged.",
+      "outcome": "9/12 functional, 0/12 strict. Rejected against the 11/12 half-strength baseline.",
+      "motivation_ids": [
+        "functional-groups",
+        "first-programmer-inspection"
+      ],
+      "source_ids": [
+        "first-programmer",
+        "first-program"
+      ],
+      "program_source_id": "first-program"
+    },
+    "half-plus-astra": {
+      "weight_sha256": "8acc2341887157d4a063c163c99ddec16ba3b6ee78a9683778fece24da08fa2d",
+      "operator": "Compose edits",
+      "summary": "Start from the earlier programmed adapter, then halve B once in all seven projections of layers 18–23.",
+      "magnitude": "B_new = 0.5 B_programmed on the 42 selected modules; keep B_programmed elsewhere.",
+      "outcome": "10/12 functional, 0/12 strict. Rejected against half-strength.",
+      "motivation_ids": [
+        "functional-sweeps",
+        "first-programmer-inspection"
+      ],
+      "source_ids": [
+        "composition"
+      ]
+    },
+    "astra-format-001": {
+      "weight_sha256": "2b37c7a6a9f040773e7c5580d691ff87d802e79dba460ed4fb5e931898752840",
+      "operator": "Reflect selected update modes",
+      "summary": "Start from half-strength. Reflect two leading modes at L35 down_proj and one at each of L17 up_proj and L17 down_proj.",
+      "magnitude": "B_new = B_parent - 2 U_k (U_kᵀ B_parent). Three B tensors, 327,680 elements changed; A, base and other tensors unchanged relative to parent.",
+      "outcome": "10/12 functional, 0/12 format/strict. Rejected: no formatting gain and a functional regression versus half-strength. Norm preservation does not mean behavioral preservation.",
+      "motivation_ids": [
+        "format-targets"
+      ],
+      "source_ids": [
+        "format-edit",
+        "format-program"
+      ],
+      "program_source_id": "format-program"
+    }
+  },
+  "investigations": [
+    {
+      "id": "functional-groups",
+      "title": "Functional recovery: where did prompt echoing change?",
+      "purpose": "Find a region worth testing, before claiming functional repair.",
+      "scope": "One development prompt; reversible adapter-off groups. Base transformer blocks remained active.",
+      "conclusion": "Only the combined 18–23 group changed this prompt from echoing to bare Python. This neither proves every layer in the group is faulty nor establishes correctness. All-off reproduced the saved base tokens.",
+      "caveats": [
+        "Functional tests were not run in this early screen.",
+        "Controls passed: full replay, all-off versus base, and restoration.",
+        "Candidate targets are adapter update locations, not added transformer layers."
+      ],
+      "source_ids": [
+        "groups"
+      ],
+      "tables": [
+        {
+          "title": "Saved group screen",
+          "source_id": "groups",
+          "pointer": "/cases",
+          "columns": [
+            {
+              "label": "Intervention",
+              "pointer": "/label"
+            },
+            {
+              "label": "Disabled adapter layers",
+              "pointer": "/disabled_layers"
+            },
+            {
+              "label": "Echoed prompt",
+              "pointer": "/echoes_prompt"
+            },
+            {
+              "label": "Format diagnostic",
+              "pointer": "/metrics/format"
+            },
+            {
+              "label": "Functional testing",
+              "pointer": "/metrics/functional_tests"
+            }
+          ],
+          "target": {
+            "layers": "/disabled_layers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "functional-sweeps",
+      "title": "Functional recovery: checkpoints, multipliers and narrower interventions",
+      "purpose": "Compare actual coding outcomes and identify targets for persistent edits.",
+      "scope": "Six tuning tasks and six reused development check tasks. Arrays below mean [functional passes, strict passes], each out of six.",
+      "conclusion": "Half-strength updates at layers 18–23 achieved 11/12 functional and 0/12 strict. Checkpoint 21 achieved 10/12 functional and 0/12 strict. Later attention/MLP and single-layer trials started from checkpoint 21, not the final adapter.",
+      "caveats": [
+        "The original loop selected checkpoint 21 under its tuning-first rule; half-strength tied tuning and was not accepted at that step. Later trials pinned half-strength as their baseline.",
+        "Parents differ: compare each edit against its own recorded parent.",
+        "Check outcomes were reused for acceptance; this is not clean holdout evidence.",
+        "Update energy measures squared update norms, not retained capability."
+      ],
+      "source_ids": [
+        "sweeps"
+      ],
+      "tables": [
+        {
+          "title": "All 18 saved candidates and anchors",
+          "source_id": "sweeps",
+          "pointer": "/ledger",
+          "columns": [
+            {
+              "label": "Candidate",
+              "pointer": "/candidate_id"
+            },
+            {
+              "label": "Stage",
+              "pointer": "/stage"
+            },
+            {
+              "label": "Tuning [functional, strict]",
+              "pointer": "/tuning"
+            },
+            {
+              "label": "Reused check [functional, strict]",
+              "pointer": "/check"
+            },
+            {
+              "label": "Accepted at that step",
+              "pointer": "/accepted"
+            },
+            {
+              "label": "Exact operation / parent / selector",
+              "pointer": "/spec"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-programmer-inspection",
+      "title": "First programmed edit: geometric targets and behavioral follow-up",
+      "purpose": "Test whether removing dominant update modes helps the inherited adapter.",
+      "scope": "Earlier API programmer inspected adapter geometry and was given the prior 18–23 finding. This was not a blind rediscovery.",
+      "conclusion": "Removed one leading singular mode in each of four modules (layers 1, 6, 18, 20). Result: 9/12 functional, 0/12 strict; it did not beat half-strength at 11/12 functional. The composition also failed to beat half-strength.",
+      "caveats": [
+        "Large singular modes are geometric evidence, not proof that a mode causes a behavioral failure.",
+        "The script’s pending-evaluation language records its authoring-time state; the saved trial records the completed evaluation."
+      ],
+      "source_ids": [
+        "first-programmer",
+        "first-program",
+        "composition"
+      ],
+      "tables": [
+        {
+          "title": "Verified changed tensors",
+          "source_id": "first-programmer",
+          "pointer": "/edit/changed_tensors",
+          "columns": [
+            {
+              "label": "Layer",
+              "pointer": "/layer"
+            },
+            {
+              "label": "Projection",
+              "pointer": "/projection"
+            },
+            {
+              "label": "Changed elements",
+              "pointer": "/different_elements"
+            },
+            {
+              "label": "Relative B change",
+              "pointer": "/relative_parameter_l2_change"
+            }
+          ],
+          "target": {
+            "layers": "/layer",
+            "projections": "/projection"
+          }
+        }
+      ]
+    },
+    {
+      "id": "format-targets",
+      "title": "Formatting targets: probe ranking, confirmation and attempted edit",
+      "purpose": "Find interventions that shift first-token preference toward the requested code fence.",
+      "scope": "Half-strength parent; six tuning prompts; 72 block screens and 27 narrower screens. Controls passed (32 checks). No check generations qualified.",
+      "conclusion": "Layer 35 down_proj and layer 17 up_proj/down_proj increased fence-versus-bare first-token log odds, but none restored fence argmax on the six prompts. Three generated-answer confirmations still had 0/6 format and strict passes. The subsequent reflection edit also failed: 10/12 functional, 0/12 strict.",
+      "caveats": [
+        "A log-odds gain is not an answer-format pass or a probability.",
+        "Base activation patches can compensate for upstream errors; do not equate a patch gain with faulty local weights.",
+        "The persistent reflection was an uncalibrated extrapolation from unsuccessful off interventions. It was rejected.",
+        "This adds format evidence to the functional investigation; it does not replace it.",
+        "No new activation capture accompanied the final edit. Privacy retention remains unmeasured."
+      ],
+      "source_ids": [
+        "format-probes",
+        "format-edit",
+        "format-program"
+      ],
+      "tables": [
+        {
+          "title": "Projection / scope screens (saved ranking)",
+          "source_id": "format-probes",
+          "pointer": "/projection_screen",
+          "columns": [
+            {
+              "label": "Probe",
+              "pointer": "/id"
+            },
+            {
+              "label": "Operation",
+              "pointer": "/operation"
+            },
+            {
+              "label": "Layer",
+              "pointer": "/layer"
+            },
+            {
+              "label": "Scope",
+              "pointer": "/scope"
+            },
+            {
+              "label": "Projections",
+              "pointer": "/projections"
+            },
+            {
+              "label": "Mean log-odds gain",
+              "pointer": "/mean_log_odds_gain"
+            },
+            {
+              "label": "Fence argmax count",
+              "pointer": "/fence_first_argmax_count"
+            },
+            {
+              "label": "Tuning prompts",
+              "pointer": "/tasks"
+            }
+          ],
+          "target": {
+            "layers": "/layer",
+            "projections": "/projections",
+            "scope": "/scope"
+          }
+        },
+        {
+          "title": "Generated-answer confirmation",
+          "source_id": "format-probes",
+          "pointer": "/generation_results",
+          "columns": [
+            {
+              "label": "Intervention",
+              "pointer": "/id"
+            },
+            {
+              "label": "Split",
+              "pointer": "/partition"
+            },
+            {
+              "label": "Functional",
+              "pointer": "/counts/functional"
+            },
+            {
+              "label": "Format",
+              "pointer": "/counts/format"
+            },
+            {
+              "label": "Strict",
+              "pointer": "/counts/strict"
+            },
+            {
+              "label": "Tasks",
+              "pointer": "/counts/tasks"
+            }
+          ]
+        },
+        {
+          "title": "All block screens: switches and patches kept separate",
+          "source_id": "format-probes",
+          "pointer": "/layer_screen",
+          "columns": [
+            {
+              "label": "Probe",
+              "pointer": "/id"
+            },
+            {
+              "label": "Operation",
+              "pointer": "/operation"
+            },
+            {
+              "label": "Layer",
+              "pointer": "/layer"
+            },
+            {
+              "label": "Mean log-odds gain",
+              "pointer": "/mean_log_odds_gain"
+            },
+            {
+              "label": "Fence argmax count",
+              "pointer": "/fence_first_argmax_count"
+            },
+            {
+              "label": "Tasks",
+              "pointer": "/tasks"
+            }
+          ],
+          "target": {
+            "layers": "/layer",
+            "scope": "/scope"
+          }
+        },
+        {
+          "title": "Persistent reflection: actual changed tensors",
+          "source_id": "format-edit",
+          "pointer": "/changed_tensors",
+          "columns": [
+            {
+              "label": "Layer",
+              "pointer": "/layer"
+            },
+            {
+              "label": "Projection",
+              "pointer": "/projection"
+            },
+            {
+              "label": "Changed elements",
+              "pointer": "/different_elements"
+            },
+            {
+              "label": "Relative B change",
+              "pointer": "/relative_parameter_l2_change"
+            }
+          ],
+          "target": {
+            "layers": "/layer",
+            "projections": "/projection"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "candidate": "four_module_leading_update_mode_removal",
+  "source": "original final adapter via load_original",
+  "write_scope": "four lora_B tensors only; all other tensors unchanged",
+  "adapter_rank": 16,
+  "alpha_over_rank": 2.0,
+  "transformation": "u is the leading left singular vector of 2*B_original*A_original; B_new=(I-u*u^T)*B_original; A_new=A_original",
+  "hypothesis": "Selected dominant modes may jointly contribute to prompt echoing and missing code fences; geometry does not establish behavioral causality.",
+  "evaluation_status": "not run; no behavioral or privacy-retention claim",
+  "selected_names": [
+    "base_model.model.model.layers.1.mlp.up_proj.lora_B.weight",
+    "base_model.model.model.layers.18.mlp.down_proj.lora_B.weight",
+    "base_model.model.model.layers.20.mlp.down_proj.lora_B.weight",
+    "base_model.model.model.layers.6.mlp.down_proj.lora_B.weight"
+  ],
+  "edits": [
+    {
+      "edited_name": "base_model.model.model.layers.18.mlp.down_proj.lora_B.weight",
+      "unchanged_A": "base_model.model.model.layers.18.mlp.down_proj.lora_A.weight",
+      "layer": 18,
+      "projection": "down_proj",
+      "singular_mode_index": 0,
+      "removal_fraction": 1.0,
+      "leading_singular_value": 0.48395212746062044,
+      "actual_update_energy_fraction_removed": 0.7291497149841887,
+      "mode_removal_relative_error": 1.5499674821655763e-08,
+      "non_scalar_residual": 0.49074779606808705
+    },
+    {
+      "edited_name": "base_model.model.model.layers.20.mlp.down_proj.lora_B.weight",
+      "unchanged_A": "base_model.model.model.layers.20.mlp.down_proj.lora_A.weight",
+      "layer": 20,
+      "projection": "down_proj",
+      "singular_mode_index": 0,
+      "removal_fraction": 1.0,
+      "leading_singular_value": 0.46039905215411125,
+      "actual_update_energy_fraction_removed": 0.6888163110382504,
+      "mode_removal_relative_error": 1.7275237794625246e-08,
+      "non_scalar_residual": 0.49729677708586373
+    },
+    {
+      "edited_name": "base_model.model.model.layers.6.mlp.down_proj.lora_B.weight",
+      "unchanged_A": "base_model.model.model.layers.6.mlp.down_proj.lora_A.weight",
+      "layer": 6,
+      "projection": "down_proj",
+      "singular_mode_index": 0,
+      "removal_fraction": 1.0,
+      "leading_singular_value": 0.8498686436369192,
+      "actual_update_energy_fraction_removed": 0.9740688383341278,
+      "mode_removal_relative_error": 4.129892938904646e-09,
+      "non_scalar_residual": 0.27768517283100014
+    },
+    {
+      "edited_name": "base_model.model.model.layers.1.mlp.up_proj.lora_B.weight",
+      "unchanged_A": "base_model.model.model.layers.1.mlp.up_proj.lora_A.weight",
+      "layer": 1,
+      "projection": "up_proj",
+      "singular_mode_index": 0,
+      "removal_fraction": 1.0,
+      "leading_singular_value": 1.1087975909668388,
+      "actual_update_energy_fraction_removed": 0.7256741448383253,
+      "mode_removal_relative_error": 1.55900893618745e-08,
+      "non_scalar_residual": 0.4673269764548111
+    }
+  ]
+}

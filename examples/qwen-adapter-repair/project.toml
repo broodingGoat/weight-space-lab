@@ -1,0 +1,33 @@
+schema_version = 1
+
+[project]
+id = "qwen-adapter-repair"
+title = "Experiment 1 · Repair the inherited Qwen adapter"
+goal = "Restore basic coding correctness and instruction following while preserving the original evidence."
+starting_candidate = "final"
+scalar_baseline = "scale-0p5"
+reference_candidate = "base"
+guard_suites = ["Coding functionality", "Requested response format"]
+caveats = [
+  "The check tasks were reused and participated in acceptance; they are not clean independent evaluation.",
+  "Privacy retention is unmeasured. Update energy retained measures magnitude, not capabilities.",
+  "This frozen project cannot resume under changed code. Continuing requires a separate experiment.",
+  "Activation differences and first-token probes do not establish a root cause.",
+]
+
+[labels]
+base = "Base anchor"
+final = "Original inherited adapter"
+checkpoint-21 = "Checkpoint 21 rollback"
+scale-0p5 = "Previous half-strength edit"
+programmer-001 = "Earlier Astra edit"
+half-plus-astra = "Combined edit"
+astra-format-001 = "Astra projection-guided edit"
+
+[source]
+format = "legacy-adapter-trial-v1"
+root = "../.."
+measurement = "measurements/astra-format-edit-trial.json"
+measurement_sha256 = "8e5a0b2afa802ba3824e029a59e671f20aff1cdf2a53836c90e5014a5b9f247a"
+run = "runs/44f69d3ee04d4759bb12bc65195642ad"
+development_manifest = "evaluation/development-oracles.json"
