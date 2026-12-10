@@ -6,8 +6,8 @@ saved activation evidence in one place.
 
 **Experimental research software.** The Qwen execution stack and saved-response
 workflow are implemented. General execution/editing across model families remains
-in progress. This repository is private review material until the owner selects
-a license; no open-source license is granted yet.
+in progress. This repository is public, but the owner has not selected a license;
+no open-source license is granted yet.
 
 ## Quick start
 

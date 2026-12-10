@@ -1,7 +1,7 @@
 # GitHub source snapshot
 
-Prepared December 10, 2026 for private review under `broodingGoat/weight-space-lab`.
-The owner authorized upload. No code license has been selected, so this is not
+Prepared December 10, 2026 and made public at the owner's explicit request under
+`broodingGoat/weight-space-lab`. The owner authorized upload and public visibility. No code license has been selected, so this is not
 an open-source release or a grant of redistribution rights.
 
 ## Boundary
